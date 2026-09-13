@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What Should I Cook Tonight?</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🍳</span>
+      <span class="brand-name">What Should I Cook Tonight?</span>
+    </div>
+    <button id="settingsBtn" class="icon-btn" title="API key settings" aria-label="Settings">⚙️</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Tell us what's in your kitchen.</h1>
+      <p>Add the ingredients you already have, and get one simple recipe you can cook tonight — no grocery run required.</p>
+    </section>
+
+    <section class="input-card">
+      <label for="ingredientInput" class="field-label">Ingredients you have</label>
+      <div class="ingredient-input-row">
+        <input
+          type="text"
+          id="ingredientInput"
+          placeholder="e.g. chicken thighs, rice, spinach"
+          autocomplete="off"
+        />
+        <button id="addIngredientBtn" class="btn secondary">Add</button>
+      </div>
+      <div id="ingredientChips" class="chips"></div>
+
+      <div class="options-row">
+        <div class="option">
+          <label for="dietSelect" class="field-label">Dietary preference</label>
+          <select id="dietSelect">
+            <option value="">No restriction</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+            <option value="gluten-free">Gluten-free</option>
+            <option value="dairy-free">Dairy-free</option>
+          </select>
+        </div>
+        <div class="option">
+          <label for="timeSelect" class="field-label">Time available</label>
+          <select id="timeSelect">
+            <option value="">Any</option>
+            <option value="15 minutes or less">15 minutes or less</option>
+            <option value="30 minutes or less">30 minutes or less</option>
+            <option value="45 minutes or less">45 minutes or less</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="cookBtn" class="btn primary" disabled>What should I cook?</button>
+      <p id="emptyHint" class="hint">Add at least one ingredient to get started.</p>
+    </section>
+
+    <section id="resultArea" class="result-area" hidden>
+      <div id="loadingState" class="loading" hidden>
+        <div class="spinner"></div>
+        <p>Thinking of something good…</p>
+      </div>
+
+      <div id="errorState" class="error-state" hidden>
+        <p id="errorMessage"></p>
+      </div>
+
+      <article id="recipeCard" class="recipe-card" hidden>
+        <div class="recipe-header">
+          <h2 id="recipeName"></h2>
+          <div class="recipe-meta">
+            <span id="recipeTime" class="meta-pill"></span>
+            <span id="recipeServings" class="meta-pill"></span>
+          </div>
+        </div>
+
+        <p id="recipeBlurb" class="recipe-blurb"></p>
+
+        <div class="recipe-body">
+          <div class="ingredients-col">
+            <h3>Ingredients</h3>
+            <ul id="haveList" class="ingredient-list have"></ul>
+            <div id="needBlock" hidden>
+              <h4>You'll also need</h4>
+              <ul id="needList" class="ingredient-list need"></ul>
+            </div>
+          </div>
+          <div class="steps-col">
+            <h3>Steps</h3>
+            <ol id="stepsList" class="steps-list"></ol>
+          </div>
+        </div>
+
+        <button id="anotherBtn" class="btn secondary">Suggest something else</button>
+      </article>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Your API key is stored only in your browser and is never sent anywhere except directly to Anthropic.</p>
+  </footer>
+
+  <!-- Settings modal -->
+  <div id="settingsModal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h2>Anthropic API Key</h2>
+      <p>Paste your Anthropic API key below. It's saved only in this browser's local storage — it never touches a server of ours.</p>
+      <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" />
+      <div class="modal-actions">
+        <button id="saveKeyBtn" class="btn primary">Save</button>
+        <button id="closeSettingsBtn" class="btn secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
