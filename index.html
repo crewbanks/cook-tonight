@@ -9,9 +9,15 @@
 <body>
 
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-icon">🍳</span>
-      <span class="brand-name">What Should I Cook Tonight?</span>
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-icon">🍳</span>
+        <span class="brand-name">What Should I Cook Tonight?</span>
+      </div>
+      <nav class="top-nav">
+        <button id="historyBtn" class="nav-link" type="button">History</button>
+        <button id="favoritesBtn" class="nav-link" type="button">Favorites</button>
+      </nav>
     </div>
     <button id="settingsBtn" class="icon-btn" title="API key settings" aria-label="Settings">⚙️</button>
   </header>
@@ -22,7 +28,24 @@
       <p>Add the ingredients you already have, and get one simple recipe you can cook tonight — no grocery run required.</p>
     </section>
 
-    <section class="input-card">
+    <div class="cards-row">
+      <section class="input-card pantry-card">
+        <label for="pantryInput" class="field-label">Pantry staples</label>
+        <p class="card-subtext">Oils, spices, condiments — saved to this profile and always included.</p>
+        <div class="ingredient-input-row">
+          <input
+            type="text"
+            id="pantryInput"
+            placeholder="e.g. olive oil, salt, soy sauce"
+            autocomplete="off"
+          />
+          <button id="addPantryBtn" class="btn secondary">Add</button>
+        </div>
+        <div id="pantryChips" class="chips collapsible"></div>
+        <button id="pantryReadMoreBtn" class="read-more-btn" type="button" hidden>Read more...</button>
+      </section>
+
+      <section class="input-card">
       <label for="ingredientInput" class="field-label">Ingredients you have</label>
       <div class="ingredient-input-row">
         <input
@@ -55,11 +78,29 @@
             <option value="45 minutes or less">45 minutes or less</option>
           </select>
         </div>
+        <div class="option">
+          <label for="cuisineSelect" class="field-label">Cuisine</label>
+          <select id="cuisineSelect">
+            <option value="">Any</option>
+            <option value="Indian">Indian</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Chinese">Chinese</option>
+            <option value="Korean">Korean</option>
+            <option value="French">French</option>
+            <option value="German">German</option>
+            <option value="Spanish">Spanish</option>
+            <option value="Mexican">Mexican</option>
+            <option value="American">American</option>
+            <option value="Mediterranean">Mediterranean</option>
+            <option value="Middle Eastern">Middle Eastern</option>
+          </select>
+        </div>
       </div>
 
       <button id="cookBtn" class="btn primary" disabled>What should I cook?</button>
       <p id="emptyHint" class="hint">Add at least one ingredient to get started.</p>
-    </section>
+      </section>
+    </div>
 
     <section id="resultArea" class="result-area" hidden>
       <div id="loadingState" class="loading" hidden>
@@ -74,9 +115,12 @@
       <article id="recipeCard" class="recipe-card" hidden>
         <div class="recipe-header">
           <h2 id="recipeName"></h2>
-          <div class="recipe-meta">
-            <span id="recipeTime" class="meta-pill"></span>
-            <span id="recipeServings" class="meta-pill"></span>
+          <div class="recipe-header-right">
+            <div class="recipe-meta">
+              <span id="recipeTime" class="meta-pill"></span>
+              <span id="recipeServings" class="meta-pill"></span>
+            </div>
+            <button id="favoriteBtn" class="heart-btn" type="button" aria-label="Favorite this recipe" title="Favorite this recipe">♡</button>
           </div>
         </div>
 
@@ -109,12 +153,51 @@
   <!-- Settings modal -->
   <div id="settingsModal" class="modal-overlay" hidden>
     <div class="modal">
-      <h2>Anthropic API Key</h2>
-      <p>Paste your Anthropic API key below. It's saved only in this browser's local storage — it never touches a server of ours.</p>
-      <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" />
+      <h2>API Key Profiles</h2>
+      <p>Each profile keeps its own Anthropic API key, saved only in this browser's local storage — it never touches a server of ours.</p>
+
+      <div id="profileTabs" class="profile-tabs" role="tablist"></div>
+
+      <div class="profile-editor">
+        <label for="profileNameInput" class="field-label">Profile name</label>
+        <input type="text" id="profileNameInput" placeholder="e.g. Work" autocomplete="off" />
+
+        <label for="apiKeyInput" class="field-label">Anthropic API key</label>
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" />
+
+        <button id="deleteProfileBtn" class="btn text-btn danger" type="button">Delete this profile</button>
+      </div>
+
       <div class="modal-actions">
-        <button id="saveKeyBtn" class="btn primary">Save</button>
+        <button id="saveKeyBtn" class="btn primary">Save &amp; use this profile</button>
         <button id="closeSettingsBtn" class="btn secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History modal -->
+  <div id="historyModal" class="modal-overlay" hidden>
+    <div class="modal modal-wide">
+      <h2>Recipe History</h2>
+      <p>Recipes suggested for this profile, most recent first.</p>
+      <div id="historyList" class="recipe-list"></div>
+      <p id="historyEmpty" class="hint" hidden>No recipes yet — cook something tonight!</p>
+      <div class="modal-actions">
+        <button id="clearHistoryBtn" class="btn text-btn danger" type="button">Clear history</button>
+        <button id="closeHistoryBtn" class="btn secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites modal -->
+  <div id="favoritesModal" class="modal-overlay" hidden>
+    <div class="modal modal-wide">
+      <h2>Favorite Recipes</h2>
+      <p>Recipes you've hearted for this profile.</p>
+      <div id="favoritesList" class="recipe-list"></div>
+      <p id="favoritesEmpty" class="hint" hidden>No favorites yet — tap the heart on a recipe to save it here.</p>
+      <div class="modal-actions">
+        <button id="closeFavoritesBtn" class="btn secondary">Close</button>
       </div>
     </div>
   </div>

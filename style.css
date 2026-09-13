@@ -39,12 +39,39 @@ body {
   background: var(--card-bg);
 }
 
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
   font-weight: 700;
   font-size: 1.1rem;
+}
+
+.top-nav {
+  display: flex;
+  gap: 18px;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
 }
 
 .brand-icon {
@@ -65,9 +92,73 @@ body {
 }
 
 main {
-  max-width: 720px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 32px 20px 60px;
+}
+
+.result-area,
+.intro {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cards-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.pantry-card {
+  flex: 0 1 300px;
+}
+
+.cards-row > .input-card:not(.pantry-card) {
+  flex: 1 1 380px;
+}
+
+.card-subtext {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  margin: -2px 0 14px;
+  line-height: 1.4;
+}
+
+.chips.collapsible {
+  max-height: 84px;
+  overflow: hidden;
+}
+
+.chips.collapsible.expanded {
+  max-height: none;
+  overflow: visible;
+}
+
+.read-more-btn {
+  display: block;
+  background: none;
+  border: none;
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 0 0;
+  font-family: inherit;
+}
+
+.read-more-btn:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .cards-row {
+    flex-direction: column;
+  }
+  .pantry-card {
+    flex-basis: auto;
+    width: 100%;
+  }
 }
 
 .intro h1 {
@@ -264,10 +355,39 @@ select:focus {
   font-size: 1.4rem;
 }
 
+.recipe-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .recipe-meta {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.heart-btn {
+  background: none;
+  border: none;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink-soft);
+  padding: 0 2px;
+}
+
+.heart-btn:hover {
+  color: var(--accent-dark);
+}
+
+.heart-btn.favorited {
+  color: #d9366b;
+}
+
+.heart-btn.small {
+  font-size: 1.1rem;
 }
 
 .meta-pill {
@@ -370,6 +490,54 @@ select:focus {
   width: 100%;
 }
 
+.modal.modal-wide {
+  max-width: 560px;
+}
+
+.recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 50vh;
+  overflow-y: auto;
+  margin-top: 14px;
+}
+
+.recipe-list-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recipe-list-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.recipe-list-item h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.recipe-list-blurb {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.recipe-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
 .modal h2 {
   margin-top: 0;
   font-size: 1.15rem;
@@ -386,6 +554,90 @@ select:focus {
   gap: 10px;
   margin-top: 16px;
   justify-content: flex-end;
+}
+
+.profile-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-top: 8px;
+}
+
+.profile-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.profile-tab:hover {
+  background: var(--accent-soft);
+}
+
+.profile-tab.selected {
+  background: var(--accent);
+  color: #fff;
+}
+
+.profile-tab .tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.profile-tab.add-tab {
+  color: var(--accent-dark);
+  font-weight: 700;
+  border: 1px dashed var(--accent);
+}
+
+.profile-tab.add-tab:hover {
+  background: var(--accent-soft);
+}
+
+.profile-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.profile-editor .field-label {
+  margin-bottom: -4px;
+}
+
+.text-btn {
+  background: none;
+  padding: 4px 0;
+  align-self: flex-start;
+  font-size: 0.82rem;
+}
+
+.text-btn.danger {
+  color: var(--error-ink);
+}
+
+.text-btn.danger:hover {
+  text-decoration: underline;
+}
+
+.text-btn:disabled {
+  color: var(--ink-soft);
+  cursor: not-allowed;
+  opacity: 0.6;
+  text-decoration: none;
 }
 
 @media (max-width: 520px) {
