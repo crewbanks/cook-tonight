@@ -1,8 +1,9 @@
+// index.html only. Requires shared.js to be loaded first.
+
 // ---- State ----
 let ingredients = [];
 let lastRecipeNames = [];
 let currentRecipe = null;
-const MAX_HISTORY = 30;
 
 // ---- Elements ----
 const ingredientInput = document.getElementById("ingredientInput");
@@ -35,19 +36,6 @@ const stepsList = document.getElementById("stepsList");
 const anotherBtn = document.getElementById("anotherBtn");
 const favoriteBtn = document.getElementById("favoriteBtn");
 
-const historyBtn = document.getElementById("historyBtn");
-const historyModal = document.getElementById("historyModal");
-const historyList = document.getElementById("historyList");
-const historyEmpty = document.getElementById("historyEmpty");
-const clearHistoryBtn = document.getElementById("clearHistoryBtn");
-const closeHistoryBtn = document.getElementById("closeHistoryBtn");
-
-const favoritesBtn = document.getElementById("favoritesBtn");
-const favoritesModal = document.getElementById("favoritesModal");
-const favoritesList = document.getElementById("favoritesList");
-const favoritesEmpty = document.getElementById("favoritesEmpty");
-const closeFavoritesBtn = document.getElementById("closeFavoritesBtn");
-
 const settingsBtn = document.getElementById("settingsBtn");
 const settingsModal = document.getElementById("settingsModal");
 const profileTabs = document.getElementById("profileTabs");
@@ -57,16 +45,10 @@ const deleteProfileBtn = document.getElementById("deleteProfileBtn");
 const saveKeyBtn = document.getElementById("saveKeyBtn");
 const closeSettingsBtn = document.getElementById("closeSettingsBtn");
 
-const API_KEY_STORAGE = "cookTonight_apiKey"; // legacy, migrated into profiles
-const PROFILES_STORAGE = "cookTonight_profiles";
-const ACTIVE_PROFILE_STORAGE = "cookTonight_activeProfileId";
 const INGREDIENTS_STORAGE = "cookTonight_lastIngredients";
 const MODEL = "claude-sonnet-5";
 
-// ---- Profiles state ----
-let profiles = [];
-let activeProfileId = null; // profile whose key is used for API requests
-let editingProfileId = null; // profile currently shown in the editor fields
+let editingProfileId = null; // profile currently shown in the settings editor
 
 // ---- Init ----
 function init() {
@@ -84,69 +66,22 @@ function init() {
   loadProfiles();
   renderPantryChips();
 
-  if (!getApiKey()) {
+  const pending = consumePendingViewRecipe();
+  if (pending) {
+    currentRecipe = pending;
+    resultArea.hidden = false;
+    loadingState.hidden = true;
+    renderRecipe(pending);
+    updateFavoriteButtonState();
+    resultArea.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  if (location.hash === "#settings") {
+    openSettings();
+    history.replaceState(null, "", location.pathname + location.search);
+  } else if (!getApiKey()) {
     openSettings();
   }
-}
-
-function getActiveProfile() {
-  return profiles.find((p) => p.id === activeProfileId);
-}
-
-function getApiKey() {
-  const active = getActiveProfile();
-  return (active && active.apiKey) || "";
-}
-
-// ---- Profiles ----
-function generateProfileId() {
-  return "p_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-}
-
-function generateRecipeId() {
-  return "r_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-}
-
-function loadProfiles() {
-  const saved = localStorage.getItem(PROFILES_STORAGE);
-  if (saved) {
-    try {
-      profiles = JSON.parse(saved);
-    } catch (e) {
-      profiles = [];
-    }
-  }
-
-  if (!Array.isArray(profiles) || profiles.length === 0) {
-    // Migrate the previously single-key setup into a profile named "Camryn".
-    const legacyKey = localStorage.getItem(API_KEY_STORAGE) || "";
-    profiles = [{ id: generateProfileId(), name: "Camryn", apiKey: legacyKey, pantry: [], history: [], favorites: [] }];
-    persistProfiles();
-  }
-
-  // Backfill fields for profiles saved before pantry/history/favorites existed.
-  profiles.forEach((p) => {
-    if (!Array.isArray(p.pantry)) p.pantry = [];
-    if (!Array.isArray(p.history)) p.history = [];
-    if (!Array.isArray(p.favorites)) p.favorites = [];
-  });
-
-  activeProfileId = localStorage.getItem(ACTIVE_PROFILE_STORAGE);
-  if (!activeProfileId || !profiles.some((p) => p.id === activeProfileId)) {
-    activeProfileId = profiles[0].id;
-    localStorage.setItem(ACTIVE_PROFILE_STORAGE, activeProfileId);
-  }
-}
-
-function persistProfiles() {
-  localStorage.setItem(PROFILES_STORAGE, JSON.stringify(profiles));
-}
-
-function setActiveProfile(id) {
-  activeProfileId = id;
-  localStorage.setItem(ACTIVE_PROFILE_STORAGE, activeProfileId);
-  renderPantryChips();
-  updateFavoriteButtonState();
 }
 
 // ---- Pantry staples (per profile) ----
@@ -215,44 +150,11 @@ function togglePantryExpanded() {
   updatePantryReadMore();
 }
 
-// ---- History & Favorites (per profile) ----
-function addToHistory(recipe) {
-  const profile = getActiveProfile();
-  if (!profile) return;
-  profile.history.unshift(recipe);
-  if (profile.history.length > MAX_HISTORY) {
-    profile.history.length = MAX_HISTORY;
-  }
-  persistProfiles();
-}
-
-function isRecipeFavorited(id) {
-  const profile = getActiveProfile();
-  return !!(profile && profile.favorites.some((r) => r.id === id));
-}
-
-function setRecipeFavorited(recipe, shouldFavorite) {
-  const profile = getActiveProfile();
-  if (!profile) return;
-  const idx = profile.favorites.findIndex((r) => r.id === recipe.id);
-  if (shouldFavorite && idx === -1) {
-    profile.favorites.unshift(recipe);
-  } else if (!shouldFavorite && idx !== -1) {
-    profile.favorites.splice(idx, 1);
-  }
-  persistProfiles();
-}
-
-function toggleFavoriteForRecipe(recipe) {
-  setRecipeFavorited(recipe, !isRecipeFavorited(recipe.id));
-}
-
+// ---- Favorite button on the recipe card ----
 function toggleCurrentFavorite() {
   if (!currentRecipe) return;
   toggleFavoriteForRecipe(currentRecipe);
   updateFavoriteButtonState();
-  renderHistoryList();
-  renderFavoritesList();
 }
 
 function updateFavoriteButtonState() {
@@ -260,121 +162,6 @@ function updateFavoriteButtonState() {
   favoriteBtn.textContent = favorited ? "♥" : "♡";
   favoriteBtn.classList.toggle("favorited", favorited);
   favoriteBtn.setAttribute("aria-pressed", String(favorited));
-}
-
-function buildRecipeListItem(recipe, onView) {
-  const item = document.createElement("div");
-  item.className = "recipe-list-item";
-
-  const top = document.createElement("div");
-  top.className = "recipe-list-item-top";
-
-  const name = document.createElement("h3");
-  name.textContent = recipe.name || "Untitled recipe";
-  top.appendChild(name);
-
-  const heart = document.createElement("button");
-  heart.type = "button";
-  const favorited = isRecipeFavorited(recipe.id);
-  heart.className = "heart-btn small" + (favorited ? " favorited" : "");
-  heart.textContent = favorited ? "♥" : "♡";
-  heart.setAttribute("aria-label", "Toggle favorite");
-  heart.addEventListener("click", () => {
-    toggleFavoriteForRecipe(recipe);
-    renderHistoryList();
-    renderFavoritesList();
-    if (currentRecipe && currentRecipe.id === recipe.id) updateFavoriteButtonState();
-  });
-  top.appendChild(heart);
-  item.appendChild(top);
-
-  if (recipe.time || recipe.servings) {
-    const meta = document.createElement("div");
-    meta.className = "recipe-meta";
-    [recipe.time, recipe.servings].forEach((text) => {
-      if (!text) return;
-      const pill = document.createElement("span");
-      pill.className = "meta-pill";
-      pill.textContent = text;
-      meta.appendChild(pill);
-    });
-    item.appendChild(meta);
-  }
-
-  if (recipe.blurb) {
-    const blurb = document.createElement("p");
-    blurb.className = "recipe-list-blurb";
-    blurb.textContent = recipe.blurb;
-    item.appendChild(blurb);
-  }
-
-  const actions = document.createElement("div");
-  actions.className = "recipe-list-actions";
-  const viewBtn = document.createElement("button");
-  viewBtn.type = "button";
-  viewBtn.className = "btn secondary";
-  viewBtn.textContent = "View recipe";
-  viewBtn.addEventListener("click", onView);
-  actions.appendChild(viewBtn);
-  item.appendChild(actions);
-
-  return item;
-}
-
-function renderHistoryList() {
-  const profile = getActiveProfile();
-  const items = (profile && profile.history) || [];
-  historyList.innerHTML = "";
-  historyEmpty.hidden = items.length > 0;
-  items.forEach((recipe) => {
-    historyList.appendChild(buildRecipeListItem(recipe, () => viewRecipeFromList(recipe, historyModal)));
-  });
-}
-
-function renderFavoritesList() {
-  const profile = getActiveProfile();
-  const items = (profile && profile.favorites) || [];
-  favoritesList.innerHTML = "";
-  favoritesEmpty.hidden = items.length > 0;
-  items.forEach((recipe) => {
-    favoritesList.appendChild(buildRecipeListItem(recipe, () => viewRecipeFromList(recipe, favoritesModal)));
-  });
-}
-
-function viewRecipeFromList(recipe, modalToClose) {
-  currentRecipe = recipe;
-  resultArea.hidden = false;
-  loadingState.hidden = true;
-  renderRecipe(recipe);
-  updateFavoriteButtonState();
-  modalToClose.hidden = true;
-  resultArea.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function openHistory() {
-  renderHistoryList();
-  historyModal.hidden = false;
-}
-
-function closeHistory() {
-  historyModal.hidden = true;
-}
-
-function clearHistory() {
-  const profile = getActiveProfile();
-  if (!profile) return;
-  profile.history = [];
-  persistProfiles();
-  renderHistoryList();
-}
-
-function openFavorites() {
-  renderFavoritesList();
-  favoritesModal.hidden = false;
-}
-
-function closeFavorites() {
-  favoritesModal.hidden = true;
 }
 
 // ---- Ingredient chips ----
@@ -425,12 +212,6 @@ function updateCookButtonState() {
   const hasIngredients = ingredients.length > 0;
   cookBtn.disabled = !hasIngredients;
   emptyHint.hidden = hasIngredients;
-}
-
-function escapeHtml(str) {
-  const div = document.createElement("div");
-  div.textContent = str;
-  return div.innerHTML;
 }
 
 // ---- Settings modal ----
@@ -498,6 +279,7 @@ function addNewProfile() {
     pantry: [],
     history: [],
     favorites: [],
+    imported: [],
   };
   profiles.push(profile);
   persistProfiles();
@@ -515,6 +297,8 @@ function deleteCurrentProfile() {
 
   if (activeProfileId === editingProfileId) {
     setActiveProfile(profiles[0].id);
+    renderPantryChips();
+    updateFavoriteButtonState();
   }
 
   editingProfileId = profiles[0].id;
@@ -530,6 +314,8 @@ function saveApiKey() {
   profile.apiKey = apiKeyInput.value.trim();
   persistProfiles();
   setActiveProfile(profile.id);
+  renderPantryChips();
+  updateFavoriteButtonState();
   closeSettings();
 }
 
@@ -552,6 +338,7 @@ async function requestRecipe(avoidRepeat) {
   const cuisine = cuisineSelect.value;
   const activeProfile = getActiveProfile();
   const pantry = (activeProfile && activeProfile.pantry) || [];
+  const imported = (activeProfile && activeProfile.imported) || [];
 
   let prompt = `I have these ingredients at home: ${ingredients.join(", ")}.\n`;
   if (pantry.length) {
@@ -562,6 +349,19 @@ async function requestRecipe(avoidRepeat) {
   if (diet) prompt += `Dietary preference: ${diet}.\n`;
   if (time) prompt += `Time available: ${time}.\n`;
   if (cuisine) prompt += `Cuisine: ${cuisine}.\n`;
+  if (imported.length) {
+    prompt += `\nHere are some of my favorite recipes I already know and love:\n`;
+    imported.forEach((r) => {
+      if (r.text) {
+        prompt += `- ${r.name}: ${r.text.slice(0, 600)}\n`;
+      } else if (r.url) {
+        prompt += `- ${r.name} (link: ${r.url})\n`;
+      } else {
+        prompt += `- ${r.name}\n`;
+      }
+    });
+    prompt += "If one of these is a good fit for what I have, feel free to suggest it (adapted to what I have on hand); otherwise suggest something new.\n";
+  }
   if (avoidRepeat && lastRecipeNames.length) {
     prompt += `Please suggest something different from: ${lastRecipeNames.join(", ")}.\n`;
   }
@@ -714,18 +514,5 @@ settingsModal.addEventListener("click", (e) => {
 });
 
 favoriteBtn.addEventListener("click", toggleCurrentFavorite);
-
-historyBtn.addEventListener("click", openHistory);
-closeHistoryBtn.addEventListener("click", closeHistory);
-clearHistoryBtn.addEventListener("click", clearHistory);
-historyModal.addEventListener("click", (e) => {
-  if (e.target === historyModal) closeHistory();
-});
-
-favoritesBtn.addEventListener("click", openFavorites);
-closeFavoritesBtn.addEventListener("click", closeFavorites);
-favoritesModal.addEventListener("click", (e) => {
-  if (e.target === favoritesModal) closeFavorites();
-});
 
 init();

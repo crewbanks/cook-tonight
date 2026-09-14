@@ -10,13 +10,14 @@
 
   <header class="topbar">
     <div class="topbar-left">
-      <div class="brand">
+      <a href="index.html" class="brand">
         <span class="brand-icon">🍳</span>
         <span class="brand-name">What Should I Cook Tonight?</span>
-      </div>
+      </a>
       <nav class="top-nav">
-        <button id="historyBtn" class="nav-link" type="button">History</button>
-        <button id="favoritesBtn" class="nav-link" type="button">Favorites</button>
+        <a href="history.html" class="nav-link">History</a>
+        <a href="favorites.html" class="nav-link">Favorites</a>
+        <a href="import.html" class="nav-link">Import</a>
       </nav>
     </div>
     <button id="settingsBtn" class="icon-btn" title="API key settings" aria-label="Settings">⚙️</button>
@@ -175,33 +176,7 @@
     </div>
   </div>
 
-  <!-- History modal -->
-  <div id="historyModal" class="modal-overlay" hidden>
-    <div class="modal modal-wide">
-      <h2>Recipe History</h2>
-      <p>Recipes suggested for this profile, most recent first.</p>
-      <div id="historyList" class="recipe-list"></div>
-      <p id="historyEmpty" class="hint" hidden>No recipes yet — cook something tonight!</p>
-      <div class="modal-actions">
-        <button id="clearHistoryBtn" class="btn text-btn danger" type="button">Clear history</button>
-        <button id="closeHistoryBtn" class="btn secondary">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Favorites modal -->
-  <div id="favoritesModal" class="modal-overlay" hidden>
-    <div class="modal modal-wide">
-      <h2>Favorite Recipes</h2>
-      <p>Recipes you've hearted for this profile.</p>
-      <div id="favoritesList" class="recipe-list"></div>
-      <p id="favoritesEmpty" class="hint" hidden>No favorites yet — tap the heart on a recipe to save it here.</p>
-      <div class="modal-actions">
-        <button id="closeFavoritesBtn" class="btn secondary">Close</button>
-      </div>
-    </div>
-  </div>
-
+  <script src="shared.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

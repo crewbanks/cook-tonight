@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Recipe History – What Should I Cook Tonight?</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🍳</span>
+        <span class="brand-name">What Should I Cook Tonight?</span>
+      </a>
+      <nav class="top-nav">
+        <a href="history.html" class="nav-link" aria-current="page">History</a>
+        <a href="favorites.html" class="nav-link">Favorites</a>
+        <a href="import.html" class="nav-link">Import</a>
+      </nav>
+    </div>
+    <a href="index.html#settings" class="icon-btn" title="API key settings" aria-label="Settings">⚙️</a>
+  </header>
+
+  <main>
+    <section class="intro page-intro">
+      <h1>Recipe History</h1>
+      <p id="activeProfileHint"></p>
+    </section>
+
+    <section class="input-card page-card">
+      <div id="historyList" class="recipe-list"></div>
+      <p id="historyEmpty" class="hint" hidden>No recipes yet — head back and cook something tonight!</p>
+      <div class="modal-actions">
+        <button id="clearHistoryBtn" class="btn text-btn danger" type="button">Clear history</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Your API key is stored only in your browser and is never sent anywhere except directly to Anthropic.</p>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>
