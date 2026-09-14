@@ -659,9 +659,12 @@ textarea:focus {
 
 .text-btn {
   background: none;
+  border: none;
   padding: 4px 0;
   align-self: flex-start;
   font-size: 0.82rem;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .text-btn.danger {

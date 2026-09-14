@@ -18,6 +18,7 @@ const emptyHint = document.getElementById("emptyHint");
 const dietSelect = document.getElementById("dietSelect");
 const timeSelect = document.getElementById("timeSelect");
 const cuisineSelect = document.getElementById("cuisineSelect");
+const servingsSelect = document.getElementById("servingsSelect");
 
 const resultArea = document.getElementById("resultArea");
 const loadingState = document.getElementById("loadingState");
@@ -336,6 +337,7 @@ async function requestRecipe(avoidRepeat) {
   const diet = dietSelect.value;
   const time = timeSelect.value;
   const cuisine = cuisineSelect.value;
+  const servings = servingsSelect.value;
   const activeProfile = getActiveProfile();
   const pantry = (activeProfile && activeProfile.pantry) || [];
   const imported = (activeProfile && activeProfile.imported) || [];
@@ -349,6 +351,7 @@ async function requestRecipe(avoidRepeat) {
   if (diet) prompt += `Dietary preference: ${diet}.\n`;
   if (time) prompt += `Time available: ${time}.\n`;
   if (cuisine) prompt += `Cuisine: ${cuisine}.\n`;
+  if (servings) prompt += `Serving size: ${servings}.\n`;
   if (imported.length) {
     prompt += `\nHere are some of my favorite recipes I already know and love:\n`;
     imported.forEach((r) => {
