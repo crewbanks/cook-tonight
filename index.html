@@ -17,10 +17,9 @@
       <nav class="top-nav">
         <a href="history.html" class="nav-link">History</a>
         <a href="favorites.html" class="nav-link">Favorites</a>
-        <a href="import.html" class="nav-link">Import</a>
       </nav>
     </div>
-    <button id="settingsBtn" class="icon-btn" title="API key settings" aria-label="Settings">⚙️</button>
+    <button id="settingsBtn" class="icon-btn" title="Profiles" aria-label="Settings">⚙️</button>
   </header>
 
   <main>
@@ -74,9 +73,9 @@
           <label for="timeSelect" class="field-label">Time available</label>
           <select id="timeSelect">
             <option value="">Any</option>
-            <option value="15 minutes or less">15 minutes or less</option>
-            <option value="30 minutes or less">30 minutes or less</option>
-            <option value="45 minutes or less">45 minutes or less</option>
+            <option value="15">15 minutes or less</option>
+            <option value="30">30 minutes or less</option>
+            <option value="45">45 minutes or less</option>
           </select>
         </div>
         <div class="option">
@@ -96,17 +95,6 @@
             <option value="Middle Eastern">Middle Eastern</option>
           </select>
         </div>
-        <div class="option">
-          <label for="servingsSelect" class="field-label">Serving size</label>
-          <select id="servingsSelect">
-            <option value="">Any</option>
-            <option value="1 serving">1 serving</option>
-            <option value="2 servings">2 servings</option>
-            <option value="3-4 servings">3-4 servings</option>
-            <option value="5-6 servings">5-6 servings</option>
-            <option value="7+ servings">7+ servings</option>
-          </select>
-        </div>
       </div>
 
       <button id="cookBtn" class="btn primary" disabled>What should I cook?</button>
@@ -117,7 +105,7 @@
     <section id="resultArea" class="result-area" hidden>
       <div id="loadingState" class="loading" hidden>
         <div class="spinner"></div>
-        <p>Thinking of something good…</p>
+        <p>Finding a recipe…</p>
       </div>
 
       <div id="errorState" class="error-state" hidden>
@@ -130,6 +118,7 @@
           <div class="recipe-header-right">
             <div class="recipe-meta">
               <span id="recipeTime" class="meta-pill"></span>
+              <span id="recipeCuisine" class="meta-pill"></span>
               <span id="recipeServings" class="meta-pill"></span>
             </div>
             <button id="favoriteBtn" class="heart-btn" type="button" aria-label="Favorite this recipe" title="Favorite this recipe">♡</button>
@@ -146,10 +135,18 @@
               <h4>You'll also need</h4>
               <ul id="needList" class="ingredient-list need"></ul>
             </div>
+            <p id="basicsNote" class="basics-note" hidden>Plus basics like salt, oil, and water.</p>
           </div>
           <div class="steps-col">
-            <h3>Steps</h3>
-            <ol id="stepsList" class="steps-list"></ol>
+            <div id="stepsBlock">
+              <h3>Steps</h3>
+              <ol id="stepsList" class="steps-list"></ol>
+            </div>
+            <div id="sourceBlock" hidden>
+              <h3>How to make it</h3>
+              <p class="source-text">The full instructions are on the original post.</p>
+              <a id="sourceLink" class="btn primary source-link" target="_blank" rel="noopener noreferrer"></a>
+            </div>
           </div>
         </div>
 
@@ -159,14 +156,14 @@
   </main>
 
   <footer class="page-footer">
-    <p>Your API key is stored only in your browser and is never sent anywhere except directly to Anthropic.</p>
+    <p>Recipes belong to their original creators. We credit them and link to their posts.</p>
   </footer>
 
   <!-- Settings modal -->
   <div id="settingsModal" class="modal-overlay" hidden>
     <div class="modal">
-      <h2>API Key Profiles</h2>
-      <p>Each profile keeps its own Anthropic API key, saved only in this browser's local storage — it never touches a server of ours.</p>
+      <h2>Profiles</h2>
+      <p>Each profile keeps its own pantry staples, history, and favorites, saved only in this browser.</p>
 
       <div id="profileTabs" class="profile-tabs" role="tablist"></div>
 
@@ -174,20 +171,18 @@
         <label for="profileNameInput" class="field-label">Profile name</label>
         <input type="text" id="profileNameInput" placeholder="e.g. Work" autocomplete="off" />
 
-        <label for="apiKeyInput" class="field-label">Anthropic API key</label>
-        <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" />
-
         <button id="deleteProfileBtn" class="btn text-btn danger" type="button">Delete this profile</button>
       </div>
 
       <div class="modal-actions">
-        <button id="saveKeyBtn" class="btn primary">Save &amp; use this profile</button>
+        <button id="saveProfileBtn" class="btn primary">Save &amp; use this profile</button>
         <button id="closeSettingsBtn" class="btn secondary">Cancel</button>
       </div>
     </div>
   </div>
 
   <script src="shared.js"></script>
+  <script src="matching.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
