@@ -6,17 +6,19 @@
 
 /* 1. Colors -------------------------------------------------------------- */
 :root {
-  --bg: #fdf8f3;                        /* page background behind every card */
+  --bg: #faf6ee;                        /* flour: page background behind every card */
   --card-bg: #ffffff;                   /* cards, top bar, popups, text fields */
-  --ink: #2b241f;                       /* headings and body text */
-  --ink-soft: #6b5f56;                  /* secondary text: labels, hints, blurbs */
-  --accent: #d9622b;                    /* paprika orange: main button, selected tab, focus ring */
-  --accent-dark: #aa4719;               /* orange text: links, chips, tags; main button on hover */
-  --accent-soft: #fbe4d5;               /* tint behind chips, tags, secondary buttons */
-  --accent-soft-hover: #f5d3ba;         /* secondary button on hover */
-  --accent-disabled: #e8c9b6;           /* main button while disabled */
-  --on-accent: #ffffff;                 /* text on orange fills */
-  --border: #ece2d8;                    /* hairline around cards, list items, fields */
+  --ink: #2b2622;                       /* cast iron: headings and body text */
+  --ink-soft: #6a625a;                  /* secondary text: labels, hints, blurbs */
+  --accent: #3e5c8a;                    /* enamel blue: main button, selected tab, focus ring */
+  --accent-dark: #2f4a73;               /* deeper blue text: links, chips, tags; main button on hover */
+  --accent-soft: #e2e8f2;               /* pale blue tint behind chips, tags, secondary buttons */
+  --accent-soft-hover: #d3dcea;         /* secondary button on hover */
+  --accent-disabled: #b9c4d6;           /* main button while disabled */
+  --on-accent: #ffffff;                 /* text on blue fills */
+  --border: #e8e0d2;                    /* hairline around cards, list items, fields */
+  --butter: #f6d685;                    /* butter yellow: logo tile, rim under the top bar */
+  --butter-soft: #fbf0cf;               /* pale butter: pantry chips, time and cuisine tags (dark text on it) */
   --green: #3f7d4f;                     /* "you already have this" check, active-profile dot */
   --favorite: #d9366b;                  /* saved heart */
   --error-bg: #fbeaea;                  /* error box background */
@@ -86,7 +88,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 18px 24px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 3px solid var(--butter);
   background: var(--card-bg);
 }
 
@@ -134,7 +136,13 @@ body {
 }
 
 .brand-icon {
-  font-size: 1.4rem;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-icon);
+  background: var(--butter);
+  font-size: 1rem;
 }
 
 .icon-btn {
@@ -320,6 +328,16 @@ textarea:focus {
   padding: 0;
 }
 
+/* Pantry staples are butter: always in your kitchen. Tonight's ingredients stay blue. */
+.pantry-card .chip,
+.pantry-card .chip button {
+  color: var(--ink);
+}
+
+.pantry-card .chip {
+  background: var(--butter-soft);
+}
+
 .options-row {
   display: flex;
   gap: var(--space-16);
@@ -469,8 +487,8 @@ textarea:focus {
 }
 
 .meta-pill {
-  background: var(--accent-soft);
-  color: var(--accent-dark);
+  background: var(--butter-soft);
+  color: var(--ink);
   font-size: 0.78rem;
   font-weight: 700;
   padding: 5px 10px;
