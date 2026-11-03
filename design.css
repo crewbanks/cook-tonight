@@ -1,18 +1,67 @@
+/* ==========================================================================
+   Cook Tonight — design.css
+   Every color, size and style the app uses, in one file.
+   1. Colors  2. Sizes  3. Text sizes  4. Basics  5. Interface pieces
+   ========================================================================== */
+
+/* 1. Colors -------------------------------------------------------------- */
 :root {
-  --bg: #fdf8f3;
-  --card-bg: #ffffff;
-  --ink: #2b241f;
-  --ink-soft: #6b5f56;
-  --accent: #d9622b;
-  --accent-dark: #b74e1e;
-  --accent-soft: #fbe4d5;
-  --border: #ece2d8;
-  --green: #3f7d4f;
-  --error-bg: #fbeaea;
-  --error-ink: #9a3030;
-  --radius: 14px;
+  --bg: #fdf8f3;                        /* page background behind every card */
+  --card-bg: #ffffff;                   /* cards, top bar, popups, text fields */
+  --ink: #2b241f;                       /* headings and body text */
+  --ink-soft: #6b5f56;                  /* secondary text: labels, hints, blurbs */
+  --accent: #d9622b;                    /* paprika orange: main button, selected tab, focus ring */
+  --accent-dark: #aa4719;               /* orange text: links, chips, tags; main button on hover */
+  --accent-soft: #fbe4d5;               /* tint behind chips, tags, secondary buttons */
+  --accent-soft-hover: #f5d3ba;         /* secondary button on hover */
+  --accent-disabled: #e8c9b6;           /* main button while disabled */
+  --on-accent: #ffffff;                 /* text on orange fills */
+  --border: #ece2d8;                    /* hairline around cards, list items, fields */
+  --green: #3f7d4f;                     /* "you already have this" check, active-profile dot */
+  --favorite: #d9366b;                  /* saved heart */
+  --error-bg: #fbeaea;                  /* error box background */
+  --error-ink: #9a3030;                 /* error text, delete buttons */
+  --overlay: rgba(43, 36, 31, 0.45);    /* dimmed layer behind the Profiles popup */
+
+/* 2. Sizes --------------------------------------------------------------- */
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+
+  --radius: 14px;                       /* cards, recipe card, popups, error box */
+  --radius-list: 12px;                  /* History and Favorites list items */
+  --radius-control: 10px;               /* buttons, text fields, dropdowns */
+  --radius-icon: 8px;                   /* settings gear hover */
+  --radius-pill: 999px;                 /* chips, tags, profile tabs */
+
   --shadow: 0 4px 18px rgba(43, 36, 31, 0.06);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
+
+/* 3. Text sizes ---------------------------------------------------------- */
+/* Ready for new pages; the current pages set these sizes inside each piece below. */
+.text-page-title { font-family: var(--font-sans); font-size: 1.7rem; font-weight: 700; }
+.text-recipe-title { font-family: var(--font-sans); font-size: 1.4rem; font-weight: 700; }
+.text-modal-title { font-family: var(--font-sans); font-size: 1.15rem; font-weight: 700; }
+.text-brand { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 700; }
+.text-list-title { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; }
+.text-section-title { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700; }
+.text-body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; font-weight: 400; }
+.text-control { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; }
+.text-list-text { font-family: var(--font-sans); font-size: 0.92rem; font-weight: 400; }
+.text-nav { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; }
+.text-chip { font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600; }
+.text-label { font-family: var(--font-sans); font-size: 0.85rem; font-weight: 600; }
+.text-caption { font-family: var(--font-sans); font-size: 0.82rem; line-height: 1.4; font-weight: 400; }
+.text-pill { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; }
+
+/* 4. Basics -------------------------------------------------------------- */
 
 * {
   box-sizing: border-box;
@@ -24,11 +73,13 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
 }
+
+/* 5. Interface pieces ---------------------------------------------------- */
 
 .topbar {
   display: flex;
@@ -42,14 +93,14 @@ body {
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: var(--space-24);
   flex-wrap: wrap;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-10);
   font-weight: 700;
   font-size: 1.1rem;
   color: inherit;
@@ -95,7 +146,7 @@ body {
   font-size: 1.3rem;
   cursor: pointer;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-icon);
   color: inherit;
   text-decoration: none;
 }
@@ -120,12 +171,12 @@ main {
 }
 
 .page-card {
-  margin-top: 28px;
+  margin-top: var(--space-28);
 }
 
 .cards-row {
   display: flex;
-  gap: 20px;
+  gap: var(--space-20);
   align-items: flex-start;
 }
 
@@ -195,7 +246,7 @@ main {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: var(--space-24);
   box-shadow: var(--shadow);
 }
 
@@ -204,12 +255,12 @@ main {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink-soft);
-  margin-bottom: 6px;
+  margin-bottom: var(--space-6);
 }
 
 .ingredient-input-row {
   display: flex;
-  gap: 10px;
+  gap: var(--space-10);
 }
 
 input[type="text"],
@@ -220,9 +271,9 @@ textarea {
   width: 100%;
   padding: 11px 12px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-size: 0.95rem;
-  background: #fff;
+  background: var(--card-bg);
   color: var(--ink);
   font-family: inherit;
 }
@@ -243,18 +294,18 @@ textarea:focus {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-8);
   margin-top: 14px;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-6);
   background: var(--accent-soft);
   color: var(--accent-dark);
   padding: 6px 10px 6px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.88rem;
   font-weight: 600;
 }
@@ -271,8 +322,8 @@ textarea:focus {
 
 .options-row {
   display: flex;
-  gap: 16px;
-  margin-top: 20px;
+  gap: var(--space-16);
+  margin-top: var(--space-20);
   flex-wrap: wrap;
 }
 
@@ -282,7 +333,7 @@ textarea:focus {
 
 .btn {
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 12px 20px;
   font-size: 0.95rem;
   font-weight: 600;
@@ -292,7 +343,7 @@ textarea:focus {
 
 .btn.primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn.primary:hover:not(:disabled) {
@@ -300,7 +351,7 @@ textarea:focus {
 }
 
 .btn.primary:disabled {
-  background: #e8c9b6;
+  background: var(--accent-disabled);
   cursor: not-allowed;
 }
 
@@ -310,7 +361,7 @@ textarea:focus {
 }
 
 .btn.secondary:hover {
-  background: #f5d3ba;
+  background: var(--accent-soft-hover);
 }
 
 #cookBtn {
@@ -328,7 +379,7 @@ textarea:focus {
 }
 
 .result-area {
-  margin-top: 28px;
+  margin-top: var(--space-28);
 }
 
 .loading {
@@ -373,7 +424,7 @@ textarea:focus {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space-12);
   flex-wrap: wrap;
 }
 
@@ -385,13 +436,13 @@ textarea:focus {
 .recipe-header-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-10);
   flex-wrap: wrap;
 }
 
 .recipe-meta {
   display: flex;
-  gap: 8px;
+  gap: var(--space-8);
   flex-wrap: wrap;
 }
 
@@ -410,7 +461,7 @@ textarea:focus {
 }
 
 .heart-btn.favorited {
-  color: #d9366b;
+  color: var(--favorite);
 }
 
 .heart-btn.small {
@@ -423,7 +474,7 @@ textarea:focus {
   font-size: 0.78rem;
   font-weight: 700;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   white-space: nowrap;
 }
 
@@ -436,7 +487,7 @@ textarea:focus {
 .recipe-body {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
-  gap: 28px;
+  gap: var(--space-28);
 }
 
 .recipe-body h3,
@@ -446,7 +497,7 @@ textarea:focus {
 }
 
 .recipe-body h4 {
-  margin-top: 16px;
+  margin-top: var(--space-16);
   color: var(--accent-dark);
 }
 
@@ -461,7 +512,7 @@ textarea:focus {
   font-size: 0.92rem;
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .ingredient-list.have li::before {
@@ -482,7 +533,7 @@ textarea:focus {
 }
 
 .steps-list li {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-12);
   line-height: 1.5;
   font-size: 0.94rem;
 }
@@ -506,29 +557,29 @@ textarea:focus {
 }
 
 #anotherBtn {
-  margin-top: 24px;
+  margin-top: var(--space-24);
 }
 
 .page-footer {
   text-align: center;
   color: var(--ink-soft);
   font-size: 0.78rem;
-  padding: 20px;
+  padding: var(--space-20);
 }
 
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(43, 36, 31, 0.45);
+  background: var(--overlay);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: var(--space-20);
   z-index: 10;
 }
 
 .modal {
-  background: #fff;
+  background: var(--card-bg);
   border-radius: var(--radius);
   padding: 26px;
   max-width: 420px;
@@ -538,24 +589,24 @@ textarea:focus {
 .recipe-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-12);
   margin-top: 14px;
 }
 
 .recipe-list-item {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-list);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-6);
 }
 
 .recipe-list-item-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--space-10);
 }
 
 .recipe-list-item h3 {
@@ -573,7 +624,7 @@ textarea:focus {
 .recipe-list-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-12);
   margin-top: 4px;
 }
 
@@ -590,28 +641,28 @@ textarea:focus {
 
 .modal-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 16px;
+  gap: var(--space-10);
+  margin-top: var(--space-16);
   justify-content: flex-end;
 }
 
 .profile-tabs {
   display: flex;
-  gap: 6px;
+  gap: var(--space-6);
   flex-wrap: wrap;
   border-bottom: 1px solid var(--border);
   padding-bottom: 12px;
-  margin-top: 8px;
+  margin-top: var(--space-8);
 }
 
 .profile-tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-6);
   background: none;
   border: none;
   padding: 7px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink-soft);
@@ -625,7 +676,7 @@ textarea:focus {
 
 .profile-tab.selected {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .profile-tab .tab-dot {
@@ -649,8 +700,8 @@ textarea:focus {
 .profile-editor {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
+  gap: var(--space-10);
+  margin-top: var(--space-16);
 }
 
 .profile-editor .field-label {
