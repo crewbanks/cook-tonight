@@ -113,19 +113,18 @@
       </div>
 
       <article id="recipeCard" class="recipe-card" hidden>
-        <div class="recipe-header">
-          <h2 id="recipeName"></h2>
-          <div class="recipe-header-right">
-            <div class="recipe-meta">
-              <span id="recipeTime" class="meta-pill"></span>
-              <span id="recipeCuisine" class="meta-pill"></span>
-              <span id="recipeServings" class="meta-pill"></span>
-            </div>
+        <div class="recipe-card-head">
+          <div class="recipe-header">
+            <h2 id="recipeName"></h2>
             <button id="favoriteBtn" class="heart-btn" type="button" aria-label="Favorite this recipe" title="Favorite this recipe">♡</button>
           </div>
+          <p id="recipeBlurb" class="recipe-blurb"></p>
+          <div class="recipe-meta">
+            <span id="recipeTime" class="meta-pill"></span>
+            <span id="recipeCuisine" class="meta-pill"></span>
+            <span id="recipeServings" class="meta-pill"></span>
+          </div>
         </div>
-
-        <p id="recipeBlurb" class="recipe-blurb"></p>
 
         <div class="recipe-body">
           <div class="ingredients-col">
@@ -142,15 +141,15 @@
               <h3>Steps</h3>
               <ol id="stepsList" class="steps-list"></ol>
             </div>
-            <div id="sourceBlock" hidden>
-              <h3>How to make it</h3>
-              <p class="source-text">The full instructions are on the original post.</p>
-              <a id="sourceLink" class="btn primary source-link" target="_blank" rel="noopener noreferrer"></a>
-            </div>
           </div>
         </div>
 
-        <button id="anotherBtn" class="btn secondary">Suggest something else</button>
+        <div class="recipe-actions">
+          <div id="sourceBlock" hidden>
+            <a id="sourceLink" class="btn primary source-link" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <button id="anotherBtn" class="btn secondary">Suggest something else</button>
+        </div>
       </article>
     </section>
   </main>

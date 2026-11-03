@@ -20,6 +20,7 @@
   --accent-disabled: #b9c4d6;           /* main button while disabled */
   --on-accent: #ffffff;                 /* text on blue fills */
   --border: #e8e0d2;                    /* hairline around cards, list items, fields */
+  --rule: #d3dcea;                      /* pale blue ruled lines under ingredients, like an index card */
   --butter: #f6d685;                    /* butter yellow: logo tile, rim under the top bar */
   --butter-soft: #fbf0cf;               /* pale butter: pantry chips, time and cuisine tags (dark text on it) */
   --green: #3f7d4f;                     /* "you already have this" check, active-profile dot */
@@ -439,12 +440,24 @@ textarea:focus {
   font-size: 0.92rem;
 }
 
+/* The recipe card reads like an index card: a pale butter header band,
+   ruled ingredient lines, and both next steps together at the bottom. */
 .recipe-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 26px;
+  overflow: hidden;
   box-shadow: var(--shadow);
+}
+
+.recipe-card-head {
+  background: var(--butter-soft);
+  border-bottom: 2px solid var(--butter);
+  padding: 22px 26px 18px;
+}
+
+.recipe-card-head .meta-pill {
+  background: var(--card-bg);
 }
 
 .recipe-header {
@@ -452,7 +465,6 @@ textarea:focus {
   justify-content: space-between;
   align-items: flex-start;
   gap: var(--space-12);
-  flex-wrap: wrap;
 }
 
 .recipe-header h2 {
@@ -461,13 +473,6 @@ textarea:focus {
   font-variation-settings: "SOFT" 100;
   margin: 0;
   font-size: 1.4rem;
-}
-
-.recipe-header-right {
-  display: flex;
-  align-items: center;
-  gap: var(--space-10);
-  flex-wrap: wrap;
 }
 
 .recipe-meta {
@@ -511,13 +516,19 @@ textarea:focus {
 .recipe-blurb {
   color: var(--ink-soft);
   line-height: 1.5;
-  margin: 12px 0 22px;
+  margin: 4px 0 12px;
 }
 
 .recipe-body {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
   gap: var(--space-28);
+  padding: 22px 26px 0;
+}
+
+/* Recipes that link out have no steps: give the ingredients the full width. */
+.recipe-body:has(#stepsBlock[hidden]) {
+  grid-template-columns: 1fr;
 }
 
 .recipe-body h3,
@@ -538,7 +549,8 @@ textarea:focus {
 }
 
 .ingredient-list li {
-  padding: 5px 0;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
   font-size: 0.92rem;
   display: flex;
   align-items: baseline;
@@ -574,20 +586,17 @@ textarea:focus {
   margin: 12px 0 0;
 }
 
-.source-text {
-  color: var(--ink-soft);
-  font-size: 0.94rem;
-  line-height: 1.5;
-  margin: 0 0 16px;
-}
-
 .source-link {
   display: inline-block;
   text-decoration: none;
 }
 
-#anotherBtn {
-  margin-top: var(--space-24);
+.recipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10);
+  padding: 24px 26px 26px;
 }
 
 .page-footer {
@@ -772,6 +781,11 @@ textarea:focus {
 @media (max-width: 520px) {
   .recipe-body {
     grid-template-columns: 1fr;
+  }
+  .recipe-actions > *,
+  .source-link {
+    width: 100%;
+    text-align: center;
   }
   .ingredient-input-row {
     flex-direction: column;
