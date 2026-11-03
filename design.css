@@ -4,6 +4,9 @@
    1. Colors  2. Sizes  3. Text sizes  4. Basics  5. Interface pieces
    ========================================================================== */
 
+/* Fraunces for headings (soft setting on), from Google Fonts. Falls back to Georgia if it can't load. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600,100&display=swap");
+
 /* 1. Colors -------------------------------------------------------------- */
 :root {
   --bg: #faf6ee;                        /* flour: page background behind every card */
@@ -43,16 +46,17 @@
 
   --shadow: 0 4px 18px rgba(43, 36, 31, 0.06);
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;   /* body text, labels, buttons */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;   /* headings and the app name */
 }
 
 /* 3. Text sizes ---------------------------------------------------------- */
 /* Ready for new pages; the current pages set these sizes inside each piece below. */
-.text-page-title { font-family: var(--font-sans); font-size: 1.7rem; font-weight: 700; }
-.text-recipe-title { font-family: var(--font-sans); font-size: 1.4rem; font-weight: 700; }
-.text-modal-title { font-family: var(--font-sans); font-size: 1.15rem; font-weight: 700; }
-.text-brand { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 700; }
-.text-list-title { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; }
+.text-page-title { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; font-variation-settings: "SOFT" 100; }
+.text-recipe-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; font-variation-settings: "SOFT" 100; }
+.text-modal-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; font-variation-settings: "SOFT" 100; }
+.text-brand { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; font-variation-settings: "SOFT" 100; }
+.text-list-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; font-variation-settings: "SOFT" 100; }
 .text-section-title { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700; }
 .text-body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; font-weight: 400; }
 .text-control { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; }
@@ -100,10 +104,12 @@ body {
 }
 
 .brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
   display: flex;
   align-items: center;
   gap: var(--space-10);
-  font-weight: 700;
   font-size: 1.1rem;
   color: inherit;
   text-decoration: none;
@@ -240,6 +246,9 @@ main {
 }
 
 .intro h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
   font-size: 1.7rem;
   margin: 0 0 8px;
 }
@@ -447,6 +456,9 @@ textarea:focus {
 }
 
 .recipe-header h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
   margin: 0;
   font-size: 1.4rem;
 }
@@ -628,6 +640,9 @@ textarea:focus {
 }
 
 .recipe-list-item h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
   margin: 0;
   font-size: 1rem;
 }
@@ -647,6 +662,9 @@ textarea:focus {
 }
 
 .modal h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
   margin-top: 0;
   font-size: 1.15rem;
 }
