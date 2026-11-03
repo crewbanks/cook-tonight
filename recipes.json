@@ -1,0 +1,222 @@
+[
+  {
+    "id": "recipetineats-chicken-fried-rice",
+    "title": "Chicken Fried Rice",
+    "chef": "Nagi Maehashi",
+    "blog": "RecipeTin Eats",
+    "url": "https://www.recipetineats.com/chicken-fried-rice/",
+    "ingredients": ["chicken breast", "eggs", "cooked rice", "bacon", "onion", "garlic", "carrot", "corn", "peas", "green onions", "oyster sauce", "soy sauce"],
+    "totalTimeMinutes": 20,
+    "diet": ["dairy-free"],
+    "cuisine": "Chinese"
+  },
+  {
+    "id": "recipetineats-beef-and-broccoli",
+    "title": "Chinese Beef and Broccoli",
+    "chef": "Nagi Maehashi",
+    "blog": "RecipeTin Eats",
+    "url": "https://www.recipetineats.com/chinese-beef-and-broccoli/",
+    "ingredients": ["beef", "broccoli", "garlic", "ginger", "soy sauce", "shaoxing wine"],
+    "totalTimeMinutes": 20,
+    "diet": ["dairy-free"],
+    "cuisine": "Chinese"
+  },
+  {
+    "id": "justonecookbook-oyakodon",
+    "title": "Oyakodon (Chicken and Egg Bowl)",
+    "chef": "Namiko Hirasawa Chen",
+    "blog": "Just One Cookbook",
+    "url": "https://www.justonecookbook.com/oyakodon/",
+    "ingredients": ["chicken thighs", "eggs", "onion", "cooked rice", "dashi", "soy sauce", "mirin", "sake", "green onions"],
+    "totalTimeMinutes": 25,
+    "diet": ["dairy-free"],
+    "cuisine": "Japanese"
+  },
+  {
+    "id": "justonecookbook-ginger-pork-shogayaki",
+    "title": "Ginger Pork (Shogayaki)",
+    "chef": "Namiko Hirasawa Chen",
+    "blog": "Just One Cookbook",
+    "url": "https://www.justonecookbook.com/ginger-pork-shogayaki/",
+    "ingredients": ["pork loin", "ginger", "onion", "soy sauce", "mirin", "sake", "flour"],
+    "totalTimeMinutes": 20,
+    "diet": ["dairy-free"],
+    "cuisine": "Japanese"
+  },
+  {
+    "id": "koreanbapsang-kimchi-fried-rice",
+    "title": "Kimchi Fried Rice (Kimchi Bokkeum Bap)",
+    "chef": "Hyosun Ro",
+    "blog": "Korean Bapsang",
+    "url": "https://www.koreanbapsang.com/kimchi-fried-rice-kimchi-bokkeum-bap/",
+    "ingredients": ["kimchi", "cooked rice", "bacon", "onion", "scallions", "gochujang", "soy sauce"],
+    "totalTimeMinutes": 25,
+    "diet": ["dairy-free"],
+    "cuisine": "Korean"
+  },
+  {
+    "id": "koreanbapsang-bulgogi",
+    "title": "Bulgogi (Korean BBQ Beef)",
+    "chef": "Hyosun Ro",
+    "blog": "Korean Bapsang",
+    "url": "https://www.koreanbapsang.com/bulgogi-korean-bbq-beef/",
+    "ingredients": ["beef", "onion", "scallions", "garlic", "soy sauce", "pear", "sesame seeds"],
+    "totalTimeMinutes": 80,
+    "diet": ["dairy-free"],
+    "cuisine": "Korean"
+  },
+  {
+    "id": "swasthis-chana-masala",
+    "title": "Authentic Chana Masala (Chickpea Masala)",
+    "chef": "Swasthi Shreekanth",
+    "blog": "Swasthi's Recipes",
+    "url": "https://www.indianhealthyrecipes.com/chana-masala/",
+    "ingredients": ["chickpeas", "onions", "tomatoes", "green chili", "ginger", "garlic", "cilantro"],
+    "totalTimeMinutes": 50,
+    "diet": ["vegan", "gluten-free"],
+    "cuisine": "Indian"
+  },
+  {
+    "id": "swasthis-egg-curry",
+    "title": "Egg Curry (Dhaba Style)",
+    "chef": "Swasthi Shreekanth",
+    "blog": "Swasthi's Recipes",
+    "url": "https://www.indianhealthyrecipes.com/punjabi-egg-curry-anda-curry-dhaba-style/",
+    "ingredients": ["eggs", "onions", "tomatoes", "green chili", "ginger", "garlic", "cilantro"],
+    "totalTimeMinutes": 40,
+    "diet": ["vegetarian", "gluten-free"],
+    "cuisine": "Indian"
+  },
+  {
+    "id": "loveandlemons-shakshuka",
+    "title": "Shakshuka",
+    "chef": "Jeanine Donofrio and Phoebe Moore",
+    "blog": "Love and Lemons",
+    "url": "https://www.loveandlemons.com/shakshuka-recipe/",
+    "ingredients": ["eggs", "crushed tomatoes", "red bell pepper", "onion", "garlic", "feta cheese", "parsley"],
+    "totalTimeMinutes": 35,
+    "diet": ["vegetarian"],
+    "cuisine": "Middle Eastern"
+  },
+  {
+    "id": "loveandlemons-chickpea-salad",
+    "title": "Chickpea Salad",
+    "chef": "Jeanine Donofrio and Phoebe Moore",
+    "blog": "Love and Lemons",
+    "url": "https://www.loveandlemons.com/chickpea-salad/",
+    "ingredients": ["chickpeas", "tomatoes", "cucumber", "red onion", "kalamata olives", "lemon", "garlic", "parsley", "dill", "mint"],
+    "totalTimeMinutes": 20,
+    "diet": ["vegan", "gluten-free"],
+    "cuisine": "Mediterranean"
+  },
+  {
+    "id": "spainonafork-tortilla-espanola",
+    "title": "The Authentic Tortilla Española (Spanish Potato & Onion Omelette)",
+    "chef": "Albert Bevia",
+    "blog": "Spain on a Fork",
+    "url": "https://spainonafork.com/the-authentic-tortilla-espanola-spanish-potato-onion-omelette/",
+    "ingredients": ["potatoes", "onion", "eggs"],
+    "totalTimeMinutes": 45,
+    "diet": ["vegetarian", "gluten-free", "dairy-free"],
+    "cuisine": "Spanish"
+  },
+  {
+    "id": "spainonafork-gambas-al-ajillo",
+    "title": "Spanish Garlic Shrimp (Gambas al Ajillo)",
+    "chef": "Albert Bevia",
+    "blog": "Spain on a Fork",
+    "url": "https://spainonafork.com/the-famous-spanish-garlic-shrimp-gambas-al-ajillo-from-madrid/",
+    "ingredients": ["shrimp", "garlic", "white wine", "cayenne peppers", "parsley"],
+    "totalTimeMinutes": 20,
+    "diet": ["gluten-free", "dairy-free"],
+    "cuisine": "Spanish"
+  },
+  {
+    "id": "daringgourmet-kartoffelpuffer",
+    "title": "Kartoffelpuffer (German Potato Pancakes)",
+    "chef": "Kimberly Killebrew",
+    "blog": "The Daring Gourmet",
+    "url": "https://www.daringgourmet.com/traditional-kartoffelpuffer-reibekuchen-german-potato-pancakes/",
+    "ingredients": ["potatoes", "onion", "eggs", "flour"],
+    "totalTimeMinutes": 25,
+    "diet": ["vegetarian", "dairy-free"],
+    "cuisine": "German"
+  },
+  {
+    "id": "daringgourmet-pork-schnitzel",
+    "title": "Traditional German Schnitzel (Schweineschnitzel)",
+    "chef": "Kimberly Killebrew",
+    "blog": "The Daring Gourmet",
+    "url": "https://www.daringgourmet.com/traditional-german-pork-schnitzel/",
+    "ingredients": ["pork chops", "eggs", "flour", "breadcrumbs"],
+    "totalTimeMinutes": 15,
+    "diet": ["dairy-free"],
+    "cuisine": "German"
+  },
+  {
+    "id": "pardonyourfrench-croque-monsieur",
+    "title": "Croque Monsieur",
+    "chef": "Audrey Le Goff",
+    "blog": "Pardon Your French",
+    "url": "https://www.pardonyourfrench.com/croque-monsieur/",
+    "ingredients": ["bread", "ham", "gruyere cheese", "milk", "butter", "flour"],
+    "totalTimeMinutes": 25,
+    "diet": [],
+    "cuisine": "French"
+  },
+  {
+    "id": "pardonyourfrench-quiche-lorraine",
+    "title": "Classic French Quiche Lorraine",
+    "chef": "Audrey Le Goff",
+    "blog": "Pardon Your French",
+    "url": "https://www.pardonyourfrench.com/quiche-lorraine/",
+    "ingredients": ["eggs", "bacon", "creme fraiche", "milk", "gruyere cheese", "flour", "butter"],
+    "totalTimeMinutes": 65,
+    "diet": [],
+    "cuisine": "French"
+  },
+  {
+    "id": "patijinich-chicken-tinga",
+    "title": "Chicken Tinga (Tinga de Pollo)",
+    "chef": "Pati Jinich",
+    "blog": "Pati Jinich",
+    "url": "https://patijinich.com/chicken-tinga/",
+    "ingredients": ["cooked chicken", "tomatoes", "tomatillos", "chipotle chiles", "onion", "garlic"],
+    "totalTimeMinutes": 35,
+    "diet": ["dairy-free"],
+    "cuisine": "Mexican"
+  },
+  {
+    "id": "patijinich-chile-verde-stacked-enchiladas",
+    "title": "Chile Verde Stacked Enchiladas with Eggs",
+    "chef": "Pati Jinich",
+    "blog": "Pati Jinich",
+    "url": "https://patijinich.com/chile-verde-stacked-enchiladas-with-eggs/",
+    "ingredients": ["corn tortillas", "eggs", "green chiles", "onion", "garlic", "cheese", "vegetable broth"],
+    "totalTimeMinutes": 20,
+    "diet": ["vegetarian"],
+    "cuisine": "Mexican"
+  },
+  {
+    "id": "recipetineats-sloppy-joes",
+    "title": "Sloppy Joes",
+    "chef": "Nagi Maehashi",
+    "blog": "RecipeTin Eats",
+    "url": "https://www.recipetineats.com/sloppy-joes/",
+    "ingredients": ["ground beef", "onion", "garlic", "green bell pepper", "crushed tomatoes", "tomato paste", "ketchup", "worcestershire sauce", "brown sugar", "rolls"],
+    "totalTimeMinutes": 50,
+    "diet": [],
+    "cuisine": "American"
+  },
+  {
+    "id": "recipetineats-stovetop-mac-and-cheese",
+    "title": "Stovetop Macaroni and Cheese",
+    "chef": "Nagi Maehashi",
+    "blog": "RecipeTin Eats",
+    "url": "https://www.recipetineats.com/stovetop-macaroni-cheese/",
+    "ingredients": ["macaroni", "cheddar cheese", "mozzarella cheese", "milk", "butter", "flour"],
+    "totalTimeMinutes": 18,
+    "diet": ["vegetarian"],
+    "cuisine": "American"
+  }
+]

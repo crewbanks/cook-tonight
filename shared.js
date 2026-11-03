@@ -1,8 +1,8 @@
-// Shared across index.html, history.html, favorites.html, and import.html.
+// Shared across index.html, history.html, and favorites.html.
 // Must be loaded (via <script src="shared.js">) before any page-specific script.
 
 // ---- Storage keys ----
-const API_KEY_STORAGE = "cookTonight_apiKey"; // legacy, migrated into profiles
+const LEGACY_API_KEY_STORAGE = "cookTonight_apiKey"; // old Anthropic key; erased on load
 const PROFILES_STORAGE = "cookTonight_profiles";
 const ACTIVE_PROFILE_STORAGE = "cookTonight_activeProfileId";
 const VIEW_RECIPE_STORAGE = "cookTonight_viewRecipe";
@@ -10,7 +10,7 @@ const MAX_HISTORY = 30;
 
 // ---- Profiles state ----
 let profiles = [];
-let activeProfileId = null; // profile whose key/data is currently in use
+let activeProfileId = null; // profile whose data is currently in use
 
 function generateProfileId() {
   return "p_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -18,10 +18,6 @@ function generateProfileId() {
 
 function generateRecipeId() {
   return "r_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-}
-
-function generateImportId() {
-  return "i_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 }
 
 function loadProfiles() {
@@ -35,19 +31,26 @@ function loadProfiles() {
   }
 
   if (!Array.isArray(profiles) || profiles.length === 0) {
-    // Migrate the previously single-key setup into a profile named "Camryn".
-    const legacyKey = localStorage.getItem(API_KEY_STORAGE) || "";
-    profiles = [{ id: generateProfileId(), name: "Camryn", apiKey: legacyKey, pantry: [], history: [], favorites: [], imported: [] }];
+    profiles = [{ id: generateProfileId(), name: "Camryn", pantry: [], history: [], favorites: [] }];
     persistProfiles();
   }
 
-  // Backfill fields for profiles saved before pantry/history/favorites/imported existed.
+  // Recipes no longer come from Claude, so erase any Anthropic API keys saved by older versions.
+  localStorage.removeItem(LEGACY_API_KEY_STORAGE);
+  let erasedKey = false;
+
+  // Backfill fields for profiles saved before pantry/history/favorites existed.
+  // (Older profiles may also hold an `imported` list from the removed Import page; it's left untouched.)
   profiles.forEach((p) => {
     if (!Array.isArray(p.pantry)) p.pantry = [];
     if (!Array.isArray(p.history)) p.history = [];
     if (!Array.isArray(p.favorites)) p.favorites = [];
-    if (!Array.isArray(p.imported)) p.imported = [];
+    if ("apiKey" in p) {
+      delete p.apiKey;
+      erasedKey = true;
+    }
   });
+  if (erasedKey) persistProfiles();
 
   activeProfileId = localStorage.getItem(ACTIVE_PROFILE_STORAGE);
   if (!activeProfileId || !profiles.some((p) => p.id === activeProfileId)) {
@@ -62,11 +65,6 @@ function persistProfiles() {
 
 function getActiveProfile() {
   return profiles.find((p) => p.id === activeProfileId);
-}
-
-function getApiKey() {
-  const active = getActiveProfile();
-  return (active && active.apiKey) || "";
 }
 
 function setActiveProfile(id) {
@@ -138,10 +136,10 @@ function buildRecipeListItem(recipe, { onView, onFavoriteToggle }) {
   top.appendChild(heart);
   item.appendChild(top);
 
-  if (recipe.time || recipe.servings) {
+  if (recipe.time || recipe.cuisine || recipe.servings) {
     const meta = document.createElement("div");
     meta.className = "recipe-meta";
-    [recipe.time, recipe.servings].forEach((text) => {
+    [recipe.time, recipe.cuisine, recipe.servings].forEach((text) => {
       if (!text) return;
       const pill = document.createElement("span");
       pill.className = "meta-pill";
@@ -201,7 +199,7 @@ function consumePendingViewRecipe() {
   }
 }
 
-// ---- Small "showing data for: <profile>" hint used on history/favorites/import pages ----
+// ---- Small "showing data for: <profile>" hint used on history/favorites pages ----
 function renderActiveProfileHint(el) {
   if (!el) return;
   const profile = getActiveProfile();

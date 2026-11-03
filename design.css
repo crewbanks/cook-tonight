@@ -1,18 +1,74 @@
+/* ==========================================================================
+   Cook Tonight — design.css
+   Every color, size and style the app uses, in one file.
+   1. Colors  2. Sizes  3. Text sizes  4. Basics  5. Interface pieces
+   ========================================================================== */
+
+/* Fraunces for headings (soft setting on), from Google Fonts. Falls back to Georgia if it can't load. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600,100&display=swap");
+
+/* 1. Colors -------------------------------------------------------------- */
 :root {
-  --bg: #fdf8f3;
-  --card-bg: #ffffff;
-  --ink: #2b241f;
-  --ink-soft: #6b5f56;
-  --accent: #d9622b;
-  --accent-dark: #b74e1e;
-  --accent-soft: #fbe4d5;
-  --border: #ece2d8;
-  --green: #3f7d4f;
-  --error-bg: #fbeaea;
-  --error-ink: #9a3030;
-  --radius: 14px;
+  --bg: #faf6ee;                        /* flour: page background behind every card */
+  --card-bg: #ffffff;                   /* cards, top bar, popups, text fields */
+  --ink: #2b2622;                       /* cast iron: headings and body text */
+  --ink-soft: #6a625a;                  /* secondary text: labels, hints, blurbs */
+  --accent: #3e5c8a;                    /* enamel blue: main button, selected tab, focus ring */
+  --accent-dark: #2f4a73;               /* deeper blue text: links, chips, tags; main button on hover */
+  --accent-soft: #e2e8f2;               /* pale blue tint behind chips, tags, secondary buttons */
+  --accent-soft-hover: #d3dcea;         /* secondary button on hover */
+  --accent-disabled: #b9c4d6;           /* main button while disabled */
+  --on-accent: #ffffff;                 /* text on blue fills */
+  --border: #e8e0d2;                    /* hairline around cards, list items, fields */
+  --rule: #d3dcea;                      /* pale blue ruled lines under ingredients, like an index card */
+  --butter: #f6d685;                    /* butter yellow: logo tile, rim under the top bar */
+  --butter-soft: #fbf0cf;               /* pale butter: pantry chips, time and cuisine tags (dark text on it) */
+  --green: #3f7d4f;                     /* "you already have this" check, active-profile dot */
+  --favorite: #d9366b;                  /* saved heart */
+  --error-bg: #fbeaea;                  /* error box background */
+  --error-ink: #9a3030;                 /* error text, delete buttons */
+  --overlay: rgba(43, 36, 31, 0.45);    /* dimmed layer behind the Profiles popup */
+
+/* 2. Sizes --------------------------------------------------------------- */
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+
+  --radius: 14px;                       /* cards, recipe card, popups, error box */
+  --radius-list: 12px;                  /* History and Favorites list items */
+  --radius-control: 10px;               /* buttons, text fields, dropdowns */
+  --radius-icon: 8px;                   /* settings gear hover */
+  --radius-pill: 999px;                 /* chips, tags, profile tabs */
+
   --shadow: 0 4px 18px rgba(43, 36, 31, 0.06);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;   /* body text, labels, buttons */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;   /* headings and the app name */
 }
+
+/* 3. Text sizes ---------------------------------------------------------- */
+/* Ready for new pages; the current pages set these sizes inside each piece below. */
+.text-page-title { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; font-variation-settings: "SOFT" 100; }
+.text-recipe-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; font-variation-settings: "SOFT" 100; }
+.text-modal-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; font-variation-settings: "SOFT" 100; }
+.text-brand { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; font-variation-settings: "SOFT" 100; }
+.text-list-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; font-variation-settings: "SOFT" 100; }
+.text-section-title { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700; }
+.text-body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; font-weight: 400; }
+.text-control { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; }
+.text-list-text { font-family: var(--font-sans); font-size: 0.92rem; font-weight: 400; }
+.text-nav { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; }
+.text-chip { font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600; }
+.text-label { font-family: var(--font-sans); font-size: 0.85rem; font-weight: 600; }
+.text-caption { font-family: var(--font-sans); font-size: 0.82rem; line-height: 1.4; font-weight: 400; }
+.text-pill { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; }
+
+/* 4. Basics -------------------------------------------------------------- */
 
 * {
   box-sizing: border-box;
@@ -24,33 +80,37 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
 }
+
+/* 5. Interface pieces ---------------------------------------------------- */
 
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 18px 24px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 3px solid var(--butter);
   background: var(--card-bg);
 }
 
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: var(--space-24);
   flex-wrap: wrap;
 }
 
 .brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 700;
+  gap: var(--space-10);
   font-size: 1.1rem;
   color: inherit;
   text-decoration: none;
@@ -83,7 +143,13 @@ body {
 }
 
 .brand-icon {
-  font-size: 1.4rem;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-icon);
+  background: var(--butter);
+  font-size: 1rem;
 }
 
 .icon-btn {
@@ -95,7 +161,7 @@ body {
   font-size: 1.3rem;
   cursor: pointer;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-icon);
   color: inherit;
   text-decoration: none;
 }
@@ -120,12 +186,12 @@ main {
 }
 
 .page-card {
-  margin-top: 28px;
+  margin-top: var(--space-28);
 }
 
 .cards-row {
   display: flex;
-  gap: 20px;
+  gap: var(--space-20);
   align-items: flex-start;
 }
 
@@ -181,6 +247,9 @@ main {
 }
 
 .intro h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
   font-size: 1.7rem;
   margin: 0 0 8px;
 }
@@ -195,7 +264,7 @@ main {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: var(--space-24);
   box-shadow: var(--shadow);
 }
 
@@ -204,12 +273,12 @@ main {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink-soft);
-  margin-bottom: 6px;
+  margin-bottom: var(--space-6);
 }
 
 .ingredient-input-row {
   display: flex;
-  gap: 10px;
+  gap: var(--space-10);
 }
 
 input[type="text"],
@@ -220,9 +289,9 @@ textarea {
   width: 100%;
   padding: 11px 12px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-size: 0.95rem;
-  background: #fff;
+  background: var(--card-bg);
   color: var(--ink);
   font-family: inherit;
 }
@@ -243,18 +312,18 @@ textarea:focus {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-8);
   margin-top: 14px;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-6);
   background: var(--accent-soft);
   color: var(--accent-dark);
   padding: 6px 10px 6px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.88rem;
   font-weight: 600;
 }
@@ -269,10 +338,20 @@ textarea:focus {
   padding: 0;
 }
 
+/* Pantry staples are butter: always in your kitchen. Tonight's ingredients stay blue. */
+.pantry-card .chip,
+.pantry-card .chip button {
+  color: var(--ink);
+}
+
+.pantry-card .chip {
+  background: var(--butter-soft);
+}
+
 .options-row {
   display: flex;
-  gap: 16px;
-  margin-top: 20px;
+  gap: var(--space-16);
+  margin-top: var(--space-20);
   flex-wrap: wrap;
 }
 
@@ -282,7 +361,7 @@ textarea:focus {
 
 .btn {
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 12px 20px;
   font-size: 0.95rem;
   font-weight: 600;
@@ -292,7 +371,7 @@ textarea:focus {
 
 .btn.primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn.primary:hover:not(:disabled) {
@@ -300,7 +379,7 @@ textarea:focus {
 }
 
 .btn.primary:disabled {
-  background: #e8c9b6;
+  background: var(--accent-disabled);
   cursor: not-allowed;
 }
 
@@ -310,7 +389,7 @@ textarea:focus {
 }
 
 .btn.secondary:hover {
-  background: #f5d3ba;
+  background: var(--accent-soft-hover);
 }
 
 #cookBtn {
@@ -328,7 +407,7 @@ textarea:focus {
 }
 
 .result-area {
-  margin-top: 28px;
+  margin-top: var(--space-28);
 }
 
 .loading {
@@ -361,37 +440,44 @@ textarea:focus {
   font-size: 0.92rem;
 }
 
+/* The recipe card reads like an index card: a pale butter header band,
+   ruled ingredient lines, and both next steps together at the bottom. */
 .recipe-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 26px;
+  overflow: hidden;
   box-shadow: var(--shadow);
+}
+
+.recipe-card-head {
+  background: var(--butter-soft);
+  border-bottom: 2px solid var(--butter);
+  padding: 22px 26px 18px;
+}
+
+.recipe-card-head .meta-pill {
+  background: var(--card-bg);
 }
 
 .recipe-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: var(--space-12);
 }
 
 .recipe-header h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
   margin: 0;
   font-size: 1.4rem;
 }
 
-.recipe-header-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
 .recipe-meta {
   display: flex;
-  gap: 8px;
+  gap: var(--space-8);
   flex-wrap: wrap;
 }
 
@@ -410,7 +496,7 @@ textarea:focus {
 }
 
 .heart-btn.favorited {
-  color: #d9366b;
+  color: var(--favorite);
 }
 
 .heart-btn.small {
@@ -418,25 +504,31 @@ textarea:focus {
 }
 
 .meta-pill {
-  background: var(--accent-soft);
-  color: var(--accent-dark);
+  background: var(--butter-soft);
+  color: var(--ink);
   font-size: 0.78rem;
   font-weight: 700;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   white-space: nowrap;
 }
 
 .recipe-blurb {
   color: var(--ink-soft);
   line-height: 1.5;
-  margin: 12px 0 22px;
+  margin: 4px 0 12px;
 }
 
 .recipe-body {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
-  gap: 28px;
+  gap: var(--space-28);
+  padding: 22px 26px 0;
+}
+
+/* Recipes that link out have no steps: give the ingredients the full width. */
+.recipe-body:has(#stepsBlock[hidden]) {
+  grid-template-columns: 1fr;
 }
 
 .recipe-body h3,
@@ -446,7 +538,7 @@ textarea:focus {
 }
 
 .recipe-body h4 {
-  margin-top: 16px;
+  margin-top: var(--space-16);
   color: var(--accent-dark);
 }
 
@@ -457,11 +549,12 @@ textarea:focus {
 }
 
 .ingredient-list li {
-  padding: 5px 0;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
   font-size: 0.92rem;
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .ingredient-list.have li::before {
@@ -482,35 +575,50 @@ textarea:focus {
 }
 
 .steps-list li {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-12);
   line-height: 1.5;
   font-size: 0.94rem;
 }
 
-#anotherBtn {
-  margin-top: 24px;
+.basics-note {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  margin: 12px 0 0;
+}
+
+.source-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.recipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10);
+  padding: 24px 26px 26px;
 }
 
 .page-footer {
   text-align: center;
   color: var(--ink-soft);
   font-size: 0.78rem;
-  padding: 20px;
+  padding: var(--space-20);
 }
 
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(43, 36, 31, 0.45);
+  background: var(--overlay);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: var(--space-20);
   z-index: 10;
 }
 
 .modal {
-  background: #fff;
+  background: var(--card-bg);
   border-radius: var(--radius);
   padding: 26px;
   max-width: 420px;
@@ -520,27 +628,30 @@ textarea:focus {
 .recipe-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-12);
   margin-top: 14px;
 }
 
 .recipe-list-item {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-list);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-6);
 }
 
 .recipe-list-item-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--space-10);
 }
 
 .recipe-list-item h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
   margin: 0;
   font-size: 1rem;
 }
@@ -552,25 +663,17 @@ textarea:focus {
   line-height: 1.4;
 }
 
-.recipe-list-link {
-  color: var(--accent-dark);
-  font-size: 0.85rem;
-  word-break: break-all;
-  text-decoration: none;
-}
-
-.recipe-list-link:hover {
-  text-decoration: underline;
-}
-
 .recipe-list-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-12);
   margin-top: 4px;
 }
 
 .modal h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
   margin-top: 0;
   font-size: 1.15rem;
 }
@@ -583,28 +686,28 @@ textarea:focus {
 
 .modal-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 16px;
+  gap: var(--space-10);
+  margin-top: var(--space-16);
   justify-content: flex-end;
 }
 
 .profile-tabs {
   display: flex;
-  gap: 6px;
+  gap: var(--space-6);
   flex-wrap: wrap;
   border-bottom: 1px solid var(--border);
   padding-bottom: 12px;
-  margin-top: 8px;
+  margin-top: var(--space-8);
 }
 
 .profile-tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-6);
   background: none;
   border: none;
   padding: 7px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink-soft);
@@ -618,7 +721,7 @@ textarea:focus {
 
 .profile-tab.selected {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .profile-tab .tab-dot {
@@ -642,19 +745,12 @@ textarea:focus {
 .profile-editor {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
+  gap: var(--space-10);
+  margin-top: var(--space-16);
 }
 
 .profile-editor .field-label {
   margin-bottom: -4px;
-}
-
-/* Labels inside nested wrapper divs (e.g. #importLinkField) aren't flex
-   items of .profile-editor, so they don't get its gap — give them back
-   the same ~6px net spacing the top-level labels end up with. */
-.profile-editor > div .field-label {
-  margin-bottom: 6px;
 }
 
 .text-btn {
@@ -685,6 +781,11 @@ textarea:focus {
 @media (max-width: 520px) {
   .recipe-body {
     grid-template-columns: 1fr;
+  }
+  .recipe-actions > *,
+  .source-link {
+    width: 100%;
+    text-align: center;
   }
   .ingredient-input-row {
     flex-direction: column;
