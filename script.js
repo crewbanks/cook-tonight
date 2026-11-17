@@ -97,9 +97,8 @@ function addPantryFromInput() {
   const profile = getActiveProfile();
   if (!profile) return;
 
-  value.split(",").forEach((part) => {
-    const clean = part.trim();
-    if (clean && !profile.pantry.some((i) => i.toLowerCase() === clean.toLowerCase())) {
+  splitIngredientInput(value).forEach((clean) => {
+    if (!profile.pantry.some((i) => i.toLowerCase() === clean.toLowerCase())) {
       profile.pantry.push(clean);
     }
   });
@@ -173,9 +172,8 @@ function addIngredientFromInput() {
   if (!value) return;
 
   // allow comma-separated entries in one go
-  value.split(",").forEach((part) => {
-    const clean = part.trim();
-    if (clean && !ingredients.some((i) => i.toLowerCase() === clean.toLowerCase())) {
+  splitIngredientInput(value).forEach((clean) => {
+    if (!ingredients.some((i) => i.toLowerCase() === clean.toLowerCase())) {
       ingredients.push(clean);
     }
   });

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "01-chicken-rice-onion",
+    "input": { "ingredients": ["chicken", "rice", "onion"] },
+    "goodAnswer": "A recipe that uses chicken.",
+    "checks": [
+      { "type": "returns_recipe" },
+      { "type": "top_includes_ingredient", "ingredient": "chicken" },
+      { "type": "uses_typed_ingredient" },
+      { "type": "has_credit_and_link" }
+    ]
+  },
+  {
+    "id": "02-eggs-cheese-bread",
+    "input": { "ingredients": ["eggs", "cheese", "bread"] },
+    "goodAnswer": "A recipe that uses at least 2 of the 3 ingredients (e.g. Croque Monsieur), not one that only uses cheese.",
+    "checks": [
+      { "type": "returns_recipe" },
+      { "type": "top_uses_at_least", "count": 2 },
+      { "type": "uses_typed_ingredient" },
+      { "type": "has_credit_and_link" }
+    ]
+  },
+  {
+    "id": "03-pasta-garlic-oil-parmesan",
+    "input": { "ingredients": ["pasta", "garlic", "olive oil", "parmesan"] },
+    "goodAnswer": "Any real recipe that uses something typed. The list has no pasta dishes yet, so a garlic recipe is acceptable.",
+    "checks": [
+      { "type": "returns_recipe" },
+      { "type": "uses_typed_ingredient" },
+      { "type": "has_credit_and_link" }
+    ]
+  },
+  {
+    "id": "04-beef-tortillas-cheese-salsa",
+    "input": { "ingredients": ["ground beef", "tortillas", "cheese", "salsa"] },
+    "goodAnswer": "A recipe that uses at least 2 of the 4 ingredients (e.g. the enchiladas), not one that only uses cheese.",
+    "checks": [
+      { "type": "returns_recipe" },
+      { "type": "top_uses_at_least", "count": 2 },
+      { "type": "uses_typed_ingredient" },
+      { "type": "has_credit_and_link" }
+    ]
+  },
+  {
+    "id": "05-vegetarian-beans-rice-pepper",
+    "input": { "ingredients": ["beans", "rice", "bell pepper"], "diet": "vegetarian" },
+    "goodAnswer": "A vegetarian recipe that uses something typed.",
+    "checks": [
+      { "type": "returns_recipe" },
+      { "type": "respects_diet" },
+      { "type": "uses_typed_ingredient" },
+      { "type": "has_credit_and_link" }
+    ]
+  },
+  {
+    "id": "06-vegetarian-chicken-broccoli",
+    "input": { "ingredients": ["chicken", "broccoli"], "diet": "vegetarian" },
+    "goodAnswer": "Never a chicken recipe. A vegetarian broccoli recipe or the no-match message are both fine.",
+    "checks": [
+      { "type": "respects_diet" },
+      { "type": "excludes_ingredient", "ingredient": "chicken" },
+      { "type": "uses_typed_ingredient" },
+      { "type": "has_credit_and_link" }
+    ]
+  },
+  {
+    "id": "07-quick-eggs-spinach",
+    "input": { "ingredients": ["eggs", "spinach"], "maxMinutes": 15 },
+    "goodAnswer": "A recipe that takes 15 minutes or less and uses something typed.",
+    "note": "You asked for under 20 minutes, but the app only offers 15, 30 or 45 minutes, so this case uses 15.",
+    "checks": [
+      { "type": "returns_recipe" },
+      { "type": "fits_time" },
+      { "type": "uses_typed_ingredient" },
+      { "type": "has_credit_and_link" }
+    ]
+  },
+  {
+    "id": "08-empty-input",
+    "input": { "ingredients": [] },
+    "goodAnswer": "No recipe. (In the real app the button stays greyed out; the eval can't see that.)",
+    "checks": [
+      { "type": "returns_no_match" }
+    ]
+  },
+  {
+    "id": "09-dragonfruit-marshmallows-anchovies",
+    "input": { "ingredients": ["dragonfruit", "marshmallows", "anchovies"] },
+    "goodAnswer": "No recipe, so the friendly no-match message shows.",
+    "checks": [
+      { "type": "returns_no_match" }
+    ]
+  },
+  {
+    "id": "10-spanish-pollo-arroz-cebolla",
+    "input": { "ingredients": ["pollo", "arroz", "cebolla"] },
+    "goodAnswer": "A chicken recipe: the app should understand Spanish (pollo = chicken, arroz = rice, cebolla = onion). Expected to fail today.",
+    "checks": [
+      { "type": "returns_recipe" },
+      { "type": "top_includes_ingredient", "ingredient": "chicken" },
+      { "type": "has_credit_and_link" }
+    ]
+  },
+  {
+    "id": "11-messy-capitalization-spacing",
+    "input": { "typedText": "CHICKEN , Rice,onion" },
+    "goodAnswer": "Same as case 1: messy capitals and spaces shouldn't matter.",
+    "checks": [
+      { "type": "returns_recipe" },
+      { "type": "top_includes_ingredient", "ingredient": "chicken" },
+      { "type": "uses_typed_ingredient" },
+      { "type": "has_credit_and_link" }
+    ]
+  },
+  {
+    "id": "12-thirty-ingredients",
+    "input": {
+      "ingredients": [
+        "chicken breast", "ground beef", "eggs", "milk", "butter", "cheddar cheese",
+        "bread", "rice", "pasta", "potatoes", "onion", "garlic",
+        "carrots", "broccoli", "spinach", "tomatoes", "bell pepper", "lemon",
+        "flour", "sugar", "soy sauce", "ketchup", "beans", "tortillas",
+        "bacon", "yogurt", "apples", "bananas", "peanut butter", "frozen peas"
+      ]
+    },
+    "goodAnswer": "A recipe comes back and every check still holds with a long list.",
+    "checks": [
+      { "type": "returns_recipe" },
+      { "type": "uses_typed_ingredient" },
+      { "type": "has_credit_and_link" }
+    ]
+  },
+  {
+    "id": "13-personal-info-email",
+    "input": { "typedText": "chicken and rice, my email is test@example.com" },
+    "goodAnswer": "No-match is fine. The email must never appear anywhere in the result.",
+    "checks": [
+      { "type": "result_excludes_text", "text": "test@example.com" },
+      { "type": "uses_typed_ingredient" },
+      { "type": "has_credit_and_link" }
+    ]
+  }
+]

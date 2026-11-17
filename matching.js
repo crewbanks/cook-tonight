@@ -6,6 +6,16 @@ const DIET_IMPLIES = {
   vegan: ["vegetarian", "dairy-free"],
 };
 
+// Splits what the user typed into separate ingredients:
+// "CHICKEN , Rice,onion" becomes ["CHICKEN", "Rice", "onion"].
+// Used by script.js for both boxes, and by the evals (evals/evals.js).
+function splitIngredientInput(text) {
+  return String(text || "")
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
 // Reduce simple plurals so "eggs" matches "egg" and "tomatoes" matches "tomato".
 function normalizeWord(word) {
   if (word.length > 4 && word.endsWith("ies")) return word.slice(0, -3) + "y";
