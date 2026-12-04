@@ -12,14 +12,29 @@ No install step. Serve the folder with any static file server, e.g. `python3 -m 
 
 It must be served over `http://localhost`, not opened directly (`file://`): `script.js` loads `recipes.json` with `fetch()`, which browsers block on `file://` (the app shows a "use the local server" error in that case). `file://` also breaks shared `localStorage` in some browsers (notably Firefox treats each local file as a separate origin), which has caused real bugs where a profile's history/favorites appear to vanish on a different page.
 
-There is no lint, test, or build tooling in this repo — changes are verified by loading the pages in a browser. `matching.js` has no DOM access, so its logic can be checked by loading it into a throwaway HTML page and calling its functions directly.
+There is no lint or build tooling in this repo — changes are verified by loading the pages in a browser, plus the evals below for the matching logic.
+
+## Running the evals
+
+`evals/` holds an eval set for the recipe-matching logic (no AI involved). Run it from the project folder:
+
+```
+powershell -ExecutionPolicy Bypass -File evals\run-evals.ps1
+```
+
+It opens `evals/runner.html` in an invisible (headless) Edge or Chrome, so nothing needs installing. That page runs every case in `evals/cases.json` through the real `matching.js` against `recipes.json`, and the script saves a pass/fail table to `evals/results/<today>.md` (add `-Date 2026-11-17` to pick the file name). The summary line prints in the terminal.
+
+- `cases.json`: each case has an `id`, an `input` (`ingredients` list, or `typedText` to go through the same comma-splitting as the input box, plus optional `diet`, `maxMinutes`, `cuisine`, `pantry`), a plain-English `goodAnswer`, and a list of `checks`.
+- Check types live in `CHECKS` in `evals/evals.js`. The diet and time checks are written independently of `matching.js`'s filters on purpose, so they can catch a bug in them. Most checks apply to every recipe in the ranked list, not just the first.
+- `maxMinutes` should be 15, 30 or 45 to match the Time dropdown, and `diet`/`cuisine` must match the dropdown values.
+- Re-run the evals after any change to `matching.js` or `recipes.json`, and keep old results files to compare pass rates over time. Some cases (e.g. Spanish input) are expected to fail until the app gains that ability.
 
 ## Architecture
 
 **Multi-page app, one JS file per page, all sharing one storage layer:**
 
 - `shared.js` — loaded first on every page. Owns all `localStorage` I/O and the "profiles" data model. Defines the global `profiles` array and `activeProfileId`, plus `loadProfiles()` / `persistProfiles()`, `getActiveProfile()`, history/favorites helpers (`addToHistory`, `isRecipeFavorited`, `setRecipeFavorited`, `toggleFavoriteForRecipe`), the shared `buildRecipeListItem()` renderer used by both history.html and favorites.html, and the `viewRecipe()` / `consumePendingViewRecipe()` handoff (see below).
-- `matching.js` — index.html only, loaded between `shared.js` and `script.js`. Pure functions: `ingredientsMatch()` and `findMatchingRecipes()`.
+- `matching.js` — index.html only, loaded between `shared.js` and `script.js`. Pure functions: `splitIngredientInput()` (the comma-splitting used by both input boxes), `ingredientsMatch()` and `findMatchingRecipes()`. Also loaded by `evals/runner.html`.
 - `script.js` — index.html only. Ingredient/pantry input, the Profiles modal (profile CRUD), loading `recipes.json`, and showing/rendering matches.
 - `history.js`, `favorites.js` — one per corresponding page; each calls `loadProfiles()` on load and renders from the active profile's data.
 
